@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comms Terminal Base — GigFlow Communications</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo-container">
+            <div class="logo-badge">G</div>
+            <span>Secure Comms Node</span>
+        </div>
+        <div class="nav-links">
+            <a href="client-dashboard.html" class="nav-item">Dashboard Hub</a>
+            <a href="project-marketplace.html" class="nav-item">Marketplace</a>
+        </div>
+    </nav>
+
+    <div style="padding-top:68px; display:grid; grid-template-columns:320px 1fr; height:100vh; background:var(--bg-base);">
+        
+        <div style="background:var(--bg-surface); border-right:1px solid var(--border-subtle); display:flex; flex-direction:column;">
+            <div style="padding:24px; border-bottom:1px solid var(--border-subtle);">
+                <h3 style="font-size:18px; font-weight:700;">Conversations Terminal</h3>
+            </div>
+            <div style="flex:1; overflow-y:auto; display:flex; flex-direction:column;">
+                
+                <div style="padding:16px 24px; display:flex; align-items:center; gap:12px; background:var(--bg-surface-elevated); border-left:3px solid var(--brand-primary); cursor:pointer;">
+                    <div class="avatar-mock" style="width:40px; height:40px; font-size:12px; background:#007aff;">JC</div>
+                    <div>
+                        <h4 style="font-size:14px; font-weight:600;">John Chen (Enterprise Client)</h4>
+                        <p style="font-size:12px; color:var(--text-primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:180px;">The logic build verification look passed correctly.</p>
+                    </div>
+                </div>
+
+                <div style="padding:16px 24px; display:flex; align-items:center; gap:12px; opacity:0.6; cursor:pointer; border-bottom:1px solid var(--border-subtle);">
+                    <div class="avatar-mock" style="width:40px; height:40px; font-size:12px; background:#ff9500;">NS</div>
+                    <div>
+                        <h4 style="font-size:14px; font-weight:600;">NeuraScale Intake Bot</h4>
+                        <p style="font-size:12px; color:var(--text-muted);">Proposal system packet verified index reference...</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; background:var(--bg-base); position:relative;">
+            
+            <div style="padding:16px 32px; background:var(--glass-bg); backdrop-filter:blur(10px); border-bottom:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                    <h4 style="font-weight:700; font-size:16px;">John Chen Matrix Context</h4>
+                    <p style="font-size:12px; color:var(--status-success);">● Synchronous Socket Operational Node Active</p>
+                </div>
+                <button class="btn btn-secondary" style="padding:8px 16px; font-size:12px;" onclick="window.location.href='client-dashboard.html'">View Workspace Details</button>
+            </div>
+
+            <div style="flex:1; padding:32px; overflow-y:auto; display:flex; flex-direction:column; gap:20px;">
+                
+                <div style="max-width:60%; background:var(--bg-surface-elevated); padding:16px; border-radius:16px 16px 16px 4px; align-self:flex-start; border:1px solid var(--border-subtle);">
+                    <p style="font-size:14px;">Hey Arjun, did the container orchestration code pass deployment evaluation thresholds? We need to deploy the build onto our AWS production sandbox cluster tonight.</p>
+                    <span style="display:block; text-align:right; font-size:10px; color:var(--text-muted); margin-top:6px;">10:24 AM</span>
+                </div>
+
+                <div style="max-width:60%; background:var(--brand-primary); color:white; padding:16px; border-radius:16px 16px 4px 16px; align-self:flex-end; box-shadow:0 4px 12px var(--brand-glow);">
+                    <p style="font-size:14px;">Yes John. The continuous testing telemetry system successfully cleared the pipeline checkpoints. The containerized deployment structure runs completely fine without errors.</p>
+                    <span style="display:block; text-align:right; font-size:10px; color:rgba(255,255,255,0.6); margin-top:6px;">10:28 AM</span>
+                </div>
+
+            </div>
+
+            <div style="padding:20px 32px; background:var(--bg-surface); border-top:1px solid var(--border-subtle);">
+                <div style="display:flex; gap:16px; background:var(--bg-base); border:1px solid var(--border-subtle); padding:8px; border-radius:12px; align-items:center;">
+                    <input type="text" style="flex:1; padding:8px 12px; font-size:14px;" placeholder="Transmit encrypted system string communication directly to John Chen...">
+                    <button class="btn btn-primary" style="padding:10px 20px; font-size:13px;">Transmit</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

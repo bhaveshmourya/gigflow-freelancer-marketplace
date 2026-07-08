@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Back — Access GigFlow Console Gateway</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="auth-split-viewport">
+        <div class="auth-marketing-side">
+            <div class="logo-container">
+                <div class="logo-badge">G</div>
+                <span>GigFlow</span>
+            </div>
+            
+            <div class="auth-value-proposition">
+                <h2>The world's premium engineering work marketplace platform.</h2>
+                <div class="feature-benefit-row">
+                    <div class="bullet-dot-active"></div>
+                    <div class="benefit-content">
+                        <h4>Secure milestone escrow pipelines</h4>
+                        <p>Capital is structured safely inside system containers until production delivery is approved by technical leadership.</p>
+                    </div>
+                </div>
+                <div class="feature-benefit-row">
+                    <div class="bullet-dot-active"></div>
+                    <div class="benefit-content">
+                        <h4>Verified identity ecosystem pools</h4>
+                        <p>Every engineering node passes deep background identity validation metrics and sandbox performance evaluation coding tests.</p>
+                    </div>
+                </div>
+            </div>
+
+            <p style="font-size:12px; color:var(--text-muted);">© 2026 GigFlow Inc. Distributed Cryptographic Security Integrity Assured.</p>
+        </div>
+
+        <div class="auth-form-side">
+            <div class="auth-form-card-box">
+                <a href="index.html" class="back-home-link">← Back to landing hub</a>
+                <h3>Welcome back</h3>
+                <p class="auth-sub-narrative">New to our network system environment? <a href="signup.html">Sign up variant</a></p>
+
+                <form id="loginFormNode" onsubmit="handleAuthPipelineSubmission(event, 'client-dashboard.html')">
+                    <div class="input-group-stack">
+                        <label class="input-label-tag">Email address input payload</label>
+                        <input type="email" class="form-input-element" placeholder="you@example.com" required>
+                    </div>
+                    
+                    <div class="input-group-stack">
+                        <label class="input-label-tag">Account Security Password key</label>
+                        <div class="input-wrapper-relative">
+                            <input type="password" class="form-input-element" id="passInputKey" placeholder="••••••••" required>
+                        </div>
+                    </div>
+
+                    <div class="utility-flex-row">
+                        <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                            <input type="checkbox" style="accent-color:var(--brand-primary)"> Keep session cookie live
+                        </label>
+                        <a href="#" class="forgot-password-trigger">Forgot credential key?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width:100%; padding:14px;">Sign in securely</button>
+
+                    <div class="divider-with-text">Or interface with third-party keys</div>
+
+                    <div class="oauth-btn-grid">
+                        <button type="button" class="btn btn-secondary" style="padding:10px 0;" onclick="window.location.href='client-dashboard.html'">Google ID</button>
+                        <button type="button" class="btn btn-secondary" style="padding:10px 0;" onclick="window.location.href='freelancer-dashboard.html'">GitHub Auth</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
