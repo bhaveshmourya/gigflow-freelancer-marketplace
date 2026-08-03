@@ -13,17 +13,23 @@
             <div class="logo-badge" style="background:linear-gradient(45deg, #ff9500, var(--brand-primary));">G</div>
             <span>GigFlow Pro Network</span>
         </div>
-        <div style="display:flex; align-items:center; gap:20px;">
+       <div style="display:flex; align-items:center; gap:20px;">
 
-    <span
-        id="topUserName"
+    <span id="topUserName"
         style="color:white;font-weight:600;">
         User
     </span>
 
     <span style="font-size:13px; background:rgba(52, 199, 89, 0.1); color:var(--status-success); padding:6px 12px; border-radius:100px; font-weight:600;">
-        ● Engine Available for Inbound Contracts
+        ● Engine Available
     </span>
+
+    <button
+        onclick="logout()"
+        class="btn btn-secondary"
+        style="padding:8px 18px;">
+        🚪 Logout
+    </button>
 
 </div>
             <span style="font-size:13px; background:rgba(52, 199, 89, 0.1); color:var(--status-success); padding:6px 12px; border-radius:100px; font-weight:600;">● Engine Available for Inbound Contracts</span>
@@ -345,7 +351,23 @@ function applyBid(projectId) {
     window.location.href = "proposal-submission.html";
 
 }
+// ================================
+// Logout
+// ================================
 
+function logout() {
+
+    if (confirm("Are you sure you want to logout?")) {
+
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        localStorage.removeItem("projectId");
+
+        window.location.href = "login.html";
+
+    }
+
+}
 </script>
 </body>
 </html>
