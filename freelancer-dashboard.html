@@ -14,6 +14,18 @@
             <span>GigFlow Pro Network</span>
         </div>
         <div style="display:flex; align-items:center; gap:20px;">
+
+    <span
+        id="topUserName"
+        style="color:white;font-weight:600;">
+        User
+    </span>
+
+    <span style="font-size:13px; background:rgba(52, 199, 89, 0.1); color:var(--status-success); padding:6px 12px; border-radius:100px; font-weight:600;">
+        ● Engine Available for Inbound Contracts
+    </span>
+
+</div>
             <span style="font-size:13px; background:rgba(52, 199, 89, 0.1); color:var(--status-success); padding:6px 12px; border-radius:100px; font-weight:600;">● Engine Available for Inbound Contracts</span>
         </div>
     </nav>
@@ -21,21 +33,49 @@
     <div class="dashboard-workspace-shell">
         <aside class="sidebar-navigation-panel">
             <div class="sidebar-menu-list">
-                <a href="#" class="sidebar-link-item"><span>📈</span> Performance Matrix</a>
-                <a href="#" class="sidebar-link-item active"><span>🔍</span> Project Marketplace</a>
-                <a href="#" class="sidebar-link-item"><span>⚡</span> My Live Active Bids</a>
-                <a href="#" class="sidebar-link-item"><span>💬</span> Client Chat Terminals</a>
-                <a href="#" class="sidebar-link-item"><span>💰</span> Earnings Capital Vault</a>
-                <a href="#" class="sidebar-link-item"><span>⚙️</span> Developer Settings</a>
+                <a href="freelancer-dashboard.html" class="sidebar-link-item"><span>📈</span>Freelancer Dashboard</a>
+                <a href="my-projects.html" class="sidebar-link-item active"><span>🔍</span>my project</a>
+                <a href="proposal-submission.html" class="sidebar-link-item"><span>⚡</span> submit Proposal</a>
+                <a href="messages.html" class="sidebar-link-item"><span>💬</span> Client Chat Terminals</a>
+                <a href="freelancer-earnings.html" class="sidebar-link-item"><span>💰</span> Earnings Capital Vault</a>
+                <a href="my-proposals.html" class="sidebar-item">
+    <span class="icon">⚡</span>
+    <span class="label">My Live Active Bids</span>
+</a>
+                <a href="settings.html" class="sidebar-link-item"><span>⚙️</span> Developer Settings</a>
             </div>
             
             <div class="sidebar-footer-profile">
-                <div class="avatar-mock" style="background:linear-gradient(45deg, var(--brand-primary), #ff9500); width:36px; height:36px; font-size:13px;">AM</div>
-                <div>
-                    <h5 style="font-size:13px; font-weight:600;">Arjun Mehta</h5>
-                    <p style="font-size:11px; color:var(--text-muted);">Pro Freelancer Elite</p>
-                </div>
-            </div>
+
+    <img
+        id="profileImage"
+        src=""
+        alt="Profile"
+        style="
+            width:36px;
+            height:36px;
+            border-radius:50%;
+            object-fit:cover;
+            border:2px solid #ff9500;
+        ">
+
+    <div>
+
+        <h5
+            id="sidebarUserName"
+            style="font-size:13px;font-weight:600;">
+            Loading...
+        </h5>
+
+        <p
+            id="sidebarUserRole"
+            style="font-size:11px;color:var(--text-muted);">
+            Loading...
+        </p>
+
+    </div>
+
+</div>
         </aside>
 
         <main class="dashboard-main-viewport">
@@ -48,71 +88,33 @@
 
             <section class="analytics-card-grid">
                 <div class="analytics-card-node accented">
-                    <div class="analytics-meta-row"><span>Total Aggregate Invoiced Revenue</span><span>💰</span></div>
-                    <div class="analytics-metric-data">$24,820</div>
-                    <div class="analytics-trend-indicator trend-positive">↑ +$3,200 secured inside current month</div>
+                    <aadiv class="analytics-meta-row"><span>Total Aggregate Invoiced Revenue</span><span>💰</span></aadiv>
+                   <div class="analytics-metric-data" id="totalRevenue">$0</div>
+                    
                 </div>
                 <div class="analytics-card-node">
                     <div class="analytics-meta-row"><span>Completed Target Jobs</span><span>✅</span></div>
-                    <div class="analytics-metric-data">47 Deliveries</div>
-                    <div class="analytics-trend-indicator trend-neutral">4.9 rolling star feedback score</div>
+                    <div class="analytics-metric-data" id="completedJobs">0</div>
+                    
                 </div>
                 <div class="analytics-card-node">
                     <div class="analytics-meta-row"><span>Active Outbound Bids</span><span>📡</span></div>
-                    <div class="analytics-metric-data">6 Transmissions</div>
-                    <div class="analytics-trend-indicator trend-positive">3 projects waiting review loops</div>
+                    <div class="analytics-metric-data" id="activeBids">0</div>
+                   
                 </div>
                 <div class="analytics-card-node">
                     <div class="analytics-meta-row"><span>Profile Search Views</span><span>👁️</span></div>
-                    <div class="analytics-metric-data">1,284 Hits</div>
-                    <div class="analytics-trend-indicator trend-positive">↑ +18% system index expansion</div>
+                    <div class="analytics-metric-data" id="profileViews">0</div>
+                   
                 </div>
             </section>
 
             <div class="dashboard-workspace-matrix">
                 <div class="matrix-primary-panel">
                     <h3>Available High-Yield Open Inbound Pipelines</h3>
-                    <div class="stream-list-container">
-                        
-                        <div class="stream-card-row">
-                            <div class="stream-card-header">
-                                <div>
-                                    <h4 class="stream-title-text">Full-Stack Web App for Fintech Startup</h4>
-                                    <div class="stream-company-meta">TechVentures Inc. • ★ 4.8 • Recieved 8 bids • 2 hours ago</div>
-                                </div>
-                                <span class="stream-badge-status status-bidding">Open Routing</span>
-                            </div>
-                            <div style="margin: 12px 0;" class="skill-pill-stack">
-                                <span class="skill-micro-badge">React</span>
-                                <span class="skill-micro-badge">Node.js</span>
-                                <span class="skill-micro-badge">PostgreSQL</span>
-                            </div>
-                            <div class="stream-card-footer">
-                                <div style="font-size:16px; font-weight:700; color:white;">Budget Range: $4,000 – $6,000</div>
-                                <button class="btn btn-primary" style="padding: 8px 16px; font-size:13px;">Place Active System Bid</button>
-                            </div>
-                        </div>
+                    <div class="stream-list-container" id="projectContainer">
 
-                        <div class="stream-card-row">
-                            <div class="stream-card-header">
-                                <div>
-                                    <h4 class="stream-title-text">iOS & Android Fitness Tracker Ecosystem</h4>
-                                    <div class="stream-company-meta">HealthFirst Co. • ★ 4.6 • Recieved 14 bids • 4 hours ago</div>
-                                </div>
-                                <span class="stream-badge-status status-bidding">Open Routing</span>
-                            </div>
-                            <div style="margin: 12px 0;" class="skill-pill-stack">
-                                <span class="skill-micro-badge">Flutter</span>
-                                <span class="skill-micro-badge">Firebase</span>
-                                <span class="skill-micro-badge">UI Design</span>
-                            </div>
-                            <div class="stream-card-footer">
-                                <div style="font-size:16px; font-weight:700; color:white;">Budget Range: $3,000 – $5,000</div>
-                                <button class="btn btn-primary" style="padding: 8px 16px; font-size:13px;">Place Active System Bid</button>
-                            </div>
-                        </div>
-
-                    </div>
+</div>
                 </div>
 
                 <div class="matrix-secondary-panel">
@@ -123,8 +125,7 @@
                                 <h5 style="font-size:14px; font-weight:600;">E-Commerce Rebuild</h5>
                                 <p style="font-size:12px; color:var(--text-muted);">RetailCo • $3,800</p>
                             </div>
-                            <span style="font-size:11px; background:rgba(255, 149, 0, 0.1); color:var(--status-warning); padding:4px 8px; border-radius:4px; font-weight:600;">Pending Match</span>
-                        </div>
+                          
                         <div class="side-feed-item-row">
                             <div>
                                 <h5 style="font-size:14px; font-weight:600;">Python Automation</h5>
@@ -137,7 +138,214 @@
             </div>
         </main>
     </div>
+<script src="script.js"></script>
 
-    <script src="script.js"></script>
+<script>
+
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    try {
+
+        // Load Profile
+        const response = await fetch("http://localhost:5000/api/user/profile", {
+            method: "GET",
+            headers: {
+                Authorization: "Bearer " + token
+            }
+        });
+
+        const data = await response.json();
+
+        if (!data.success) {
+            alert(data.message);
+            return;
+        }
+
+        const user = data.user;
+
+        localStorage.setItem("user", JSON.stringify(user));
+
+        document.getElementById("topUserName").innerText = user.fullName;
+        document.getElementById("sidebarUserName").innerText = user.fullName;
+        document.getElementById("sidebarUserRole").innerText = user.role.toUpperCase();
+
+        const img = document.getElementById("profileImage");
+
+        if (user.profileImage && user.profileImage !== "") {
+            img.src = user.profileImage;
+        } else {
+            img.src =
+                "https://ui-avatars.com/api/?name=" +
+                encodeURIComponent(user.fullName) +
+                "&background=ff9500&color=fff";
+        }
+
+        // Load Dashboard
+        loadMarketplaceProjects();
+        loadFreelancerDashboard();
+
+    } catch (err) {
+        console.log(err);
+    }
+
+});
+
+// ================================
+// Freelancer Dashboard Stats
+// ================================
+
+async function loadFreelancerDashboard() {
+
+    const token = localStorage.getItem("token");
+
+    try {
+
+        const res = await fetch(
+            "http://localhost:5000/api/dashboard/freelancer",
+            {
+                headers: {
+                    Authorization: "Bearer " + token
+                }
+            }
+        );
+
+        const data = await res.json();
+
+        console.log(data);
+
+        if (!data.success) return;
+
+        document.getElementById("activeBids").innerText =
+            data.stats.activeBids;
+
+        document.getElementById("completedJobs").innerText =
+            data.stats.completedJobs;
+
+        document.getElementById("totalRevenue").innerText =
+            "$" + Number(data.stats.earnings).toLocaleString();
+
+        document.getElementById("profileViews").innerText =
+            data.stats.profileViews;
+
+    } catch (err) {
+
+        console.log(err);
+
+    }
+
+}
+
+// ================================
+// Marketplace Projects
+// ================================
+
+async function loadMarketplaceProjects() {
+
+    try {
+
+        const res = await fetch("http://localhost:5000/api/projects");
+
+        const data = await res.json();
+
+        const container = document.getElementById("projectContainer");
+
+        container.innerHTML = "";
+
+        if (!data.success || data.projects.length === 0) {
+
+            container.innerHTML = `
+                <h3>No Projects Available</h3>
+            `;
+
+            return;
+        }
+
+        data.projects.forEach(project => {
+
+            container.innerHTML += `
+
+            <div class="stream-card-row">
+
+                <div class="stream-card-header">
+
+                    <div>
+
+                        <h4 class="stream-title-text">
+                            ${project.title}
+                        </h4>
+
+                        <div class="stream-company-meta">
+                            ${project.client.fullName} • ${project.category}
+                        </div>
+
+                    </div>
+
+                    <span class="stream-badge-status status-bidding">
+                        $${project.budget}
+                    </span>
+
+                </div>
+
+                <p style="margin:12px 0;color:var(--text-secondary)">
+                    ${project.description}
+                </p>
+
+                <div class="skill-pill-stack">
+                    <span class="skill-micro-badge">
+                        ${project.skills}
+                    </span>
+                </div>
+
+                <div class="stream-card-footer">
+
+                    <span>
+                        Deadline :
+                        ${project.deadline.substring(0,10)}
+                    </span>
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="applyBid('${project._id}')">
+
+                        Apply Bid
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            `;
+
+        });
+
+    } catch (err) {
+
+        console.log(err);
+
+    }
+
+}
+
+// ================================
+// Apply Bid
+// ================================
+
+function applyBid(projectId) {
+
+    localStorage.setItem("projectId", projectId);
+
+    window.location.href = "proposal-submission.html";
+
+}
+
+</script>
 </body>
 </html>

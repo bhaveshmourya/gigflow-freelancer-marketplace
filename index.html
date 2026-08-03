@@ -80,19 +80,25 @@
     </header>
 
     <section class="metrics-row">
-        <div class="metric-node">
-            <div class="metric-number" data-target="2400000" data-display-raw="2.4M+">0</div>
-            <div class="metric-label">Active Expert Profiles</div>
-        </div>
-        <div class="metric-node">
-            <div class="metric-number" data-target="18700000" data-display-raw="18.7M+">0</div>
-            <div class="metric-label">Projects Completed Fully</div>
-        </div>
-        <div class="metric-node">
-            <div class="metric-number" data-target="940000000" data-display-raw="$940M+">0</div>
-            <div class="metric-label">Total Invoiced Capital Payout</div>
-        </div>
+
+    <div class="metric-node">
+        <div class="metric-number" id="totalFreelancers">0</div>
+        <div class="metric-label">Active Freelancers</div>
+    </div>
+
+    <div class="metric-node">
+        <div class="metric-number" id="totalProjects">0</div>
+        <div class="metric-label">Open Projects</div>
+    </div>
+
+    <div class="metric-node">
+        <div class="metric-number" id="completedProjects">0</div>
+        <div class="metric-label">Completed Projects</div>
+    </div>
+
+
     </section>
+    
 
     <section class="category-section">
         <div class="section-header-box">
@@ -111,48 +117,29 @@
         </div>
 
         <div class="showcase-grid-panel" id="freelancerShowcaseGrid">
-            <div class="profile-card-pod">
-                <div class="card-top-identity">
-                    <div class="avatar-mock">AM</div>
-                    <div class="identity-meta">
-                        <h4>Arjun Mehta</h4>
-                        <p>Full-Stack Developer</p>
-                    </div>
-                </div>
-                <div class="rating-row">★ 4.9 <span>(312 reviews)</span></div>
-                <div class="skill-pill-stack">
-                    <span class="skill-micro-badge">React</span>
-                    <span class="skill-micro-badge">Node.js</span>
-                    <span class="skill-micro-badge">AWS</span>
-                </div>
-                <div class="card-action-footer">
-                    <div class="rate-display">$85<span>/hr</span></div>
-                    <button class="btn btn-secondary" style="padding: 8px 16px; font-size:13px;" onclick="window.location.href='login.html'">Hire</button>
-                </div>
-            </div>
-            
-            <div class="profile-card-pod">
-                <div class="card-top-identity">
-                    <div class="avatar-mock">SC</div>
-                    <div class="identity-meta">
-                        <h4>Sarah Chen</h4>
-                        <p>UI/UX Lead Architect</p>
-                    </div>
-                </div>
-                <div class="rating-row">★ 5.0 <span>(187 reviews)</span></div>
-                <div class="skill-pill-stack">
-                    <span class="skill-micro-badge">Figma</span>
-                    <span class="skill-micro-badge">Prototyping</span>
-                    <span class="skill-micro-badge">Motion</span>
-                </div>
-                <div class="card-action-footer">
-                    <div class="rate-display">$70<span>/hr</span></div>
-                    <button class="btn btn-secondary" style="padding: 8px 16px; font-size:13px;" onclick="window.location.href='login.html'">Hire</button>
-                </div>
-            </div>
+                       
         </div>
     </section>
+    <section class="category-section">
 
+    <div class="section-header-box">
+        <div>
+            <h2 class="section-headline">
+                Latest Projects
+            </h2>
+
+            <p class="section-sub">
+                Browse projects posted by clients.
+            </p>
+        </div>
+    </div>
+
+    <div
+        id="latestProjects"
+        class="showcase-grid-panel">
+    </div>
+
+</section>
     <section class="cta-banner-wrapper">
         <h2>Ready to get started?</h2>
         <p>Join millions of businesses and engineering professionals mapping the global digital marketplace landscape today.</p>

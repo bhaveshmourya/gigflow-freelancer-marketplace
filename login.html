@@ -42,16 +42,21 @@
                 <h3>Welcome back</h3>
                 <p class="auth-sub-narrative">New to our network system environment? <a href="signup.html">Sign up variant</a></p>
 
-                <form id="loginFormNode" onsubmit="handleAuthPipelineSubmission(event, 'client-dashboard.html')">
+                <form id="loginFormNode" onsubmit="handleLogin(event)">
                     <div class="input-group-stack">
                         <label class="input-label-tag">Email address input payload</label>
-                        <input type="email" class="form-input-element" placeholder="you@example.com" required>
+                        <input
+    id="loginEmail"
+    type="email"
+    class="form-input-element"
+    placeholder="you@example.com"
+    required>
                     </div>
                     
                     <div class="input-group-stack">
                         <label class="input-label-tag">Account Security Password key</label>
                         <div class="input-wrapper-relative">
-                            <input type="password" class="form-input-element" id="passInputKey" placeholder="••••••••" required>
+                            <input type="password" class="form-input-element" id="passInputKey" placeholder="Password" required>
                         </div>
                     </div>
 
@@ -59,17 +64,14 @@
                         <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
                             <input type="checkbox" style="accent-color:var(--brand-primary)"> Keep session cookie live
                         </label>
-                        <a href="#" class="forgot-password-trigger">Forgot credential key?</a>
+                        
                     </div>
 
                     <button type="submit" class="btn btn-primary" style="width:100%; padding:14px;">Sign in securely</button>
 
-                    <div class="divider-with-text">Or interface with third-party keys</div>
+                   
 
-                    <div class="oauth-btn-grid">
-                        <button type="button" class="btn btn-secondary" style="padding:10px 0;" onclick="window.location.href='client-dashboard.html'">Google ID</button>
-                        <button type="button" class="btn btn-secondary" style="padding:10px 0;" onclick="window.location.href='freelancer-dashboard.html'">GitHub Auth</button>
-                    </div>
+                  
                 </form>
             </div>
         </div>

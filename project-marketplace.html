@@ -38,49 +38,8 @@
 
         <div class="dashboard-workspace-matrix">
             <div class="matrix-primary-panel">
-                <div class="stream-list-container">
-                    
-                    <div class="stream-card-row">
-                        <div class="stream-card-header">
-                            <div>
-                                <h4 class="stream-title-text">High-Throughput Web3 Payment Gateway Microservice</h4>
-                                <div class="stream-company-meta">AlphaBlock Systems • ★ 4.9 Enterprise Tier • 48 mins ago</div>
-                            </div>
-                            <span class="stream-badge-status status-bidding">$4,500 Fixed</span>
-                        </div>
-                        <p style="color:var(--text-secondary); font-size:14px; margin:12px 0;">We require a secure architectural delivery implementing state pipelines for gas-optimized transactions across major token systems.</p>
-                        <div class="skill-pill-stack" style="margin-bottom:16px;">
-                            <span class="skill-micro-badge">Solidity</span>
-                            <span class="skill-micro-badge">Node.js</span>
-                            <span class="skill-micro-badge">TypeScript</span>
-                        </div>
-                        <div class="card-action-footer">
-                            <span style="font-size:13px; color:var(--text-muted);">Proposals Received: 9 / 15 Max</span>
-                            <button class="btn btn-primary" style="padding:8px 16px; font-size:13px;" onclick="window.location.href='proposal-submission.html'">Submit Proposal Payload</button>
-                        </div>
+               <div class="stream-list-container" id="projectContainer">
                     </div>
-
-                    <div class="stream-card-row">
-                        <div class="stream-card-header">
-                            <div>
-                                <h4 class="stream-title-text">Cloud-Native ML Training Pipeline Infrastructure</h4>
-                                <div class="stream-company-meta">NeuraScale Labs • ★ 4.7 • 3 hours ago</div>
-                            </div>
-                            <span class="stream-badge-status status-bidding">$95 / hr</span>
-                        </div>
-                        <p style="color:var(--text-secondary); font-size:14px; margin:12px 0;">Looking for a DevOps engineer to optimize orchestration layers on Kubernetes clusters running continuous training pipelines.</p>
-                        <div class="skill-pill-stack" style="margin-bottom:16px;">
-                            <span class="skill-micro-badge">Kubernetes</span>
-                            <span class="skill-micro-badge">Python</span>
-                            <span class="skill-micro-badge">GCP / AWS</span>
-                        </div>
-                        <div class="card-action-footer">
-                            <span style="font-size:13px; color:var(--text-muted);">Proposals Received: 4 / 20 Max</span>
-                            <button class="btn btn-primary" style="padding:8px 16px; font-size:13px;" onclick="window.location.href='proposal-submission.html'">Submit Proposal Payload</button>
-                        </div>
-                    </div>
-
-                </div>
             </div>
 
             <div class="matrix-secondary-panel">
@@ -95,6 +54,110 @@
             </div>
         </div>
     </div>
+<script>
 
+async function loadMarketplaceProjects() {
+
+    try {
+
+        const res = await fetch("http://localhost:5000/api/projects");
+
+        const data = await res.json();
+
+        const container = document.getElementById("projectContainer");
+
+        container.innerHTML = "";
+
+        if (!data.success || data.projects.length === 0) {
+
+            container.innerHTML = `
+                <h3>No Projects Found</h3>
+            `;
+
+            return;
+
+        }
+
+        data.projects.forEach(project => {
+
+            container.innerHTML += `
+
+            <div class="stream-card-row">
+
+                <div class="stream-card-header">
+
+                    <div>
+
+                        <h4 class="stream-title-text">
+                            ${project.title}
+                        </h4>
+
+                        <div class="stream-company-meta">
+                            ${project.client.fullName} • ${project.category}
+                        </div>
+
+                    </div>
+
+                    <span class="stream-badge-status status-bidding">
+                        $${project.budget}
+                    </span>
+
+                </div>
+
+                <p style="color:var(--text-secondary); margin:12px 0;">
+                    ${project.description}
+                </p>
+
+                <div class="skill-pill-stack" style="margin-bottom:16px;">
+                    <span class="skill-micro-badge">
+                        ${project.skills}
+                    </span>
+                </div>
+
+                <div class="card-action-footer">
+
+                    <span style="font-size:13px; color:var(--text-muted);">
+                        Deadline :
+                        ${project.deadline.substring(0,10)}
+                    </span>
+
+                    <button
+    class="btn btn-primary"
+    onclick="applyBid('${project._id}')">
+
+    Apply Bid
+
+</button>
+
+            </div>
+
+            `;
+
+        });
+
+    } catch (err) {
+
+        console.log(err);
+
+    }
+
+}
+
+loadMarketplaceProjects();
+function applyBid(projectId) {
+
+    localStorage.setItem("projectId", projectId);
+
+    window.location.href = "proposal-submission.html";
+
+}
+function applyBid(projectId){
+
+    localStorage.setItem("projectId", projectId);
+
+    window.location.href = "proposal-submission.html";
+
+}
+</script>
 </body>
 </html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incoming Project Proposals — GigFlow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo-container">
+            <div class="logo-badge">G</div>
+            <span>GigFlow Proposals Engine</span>
+        </div>
+        <div class="nav-links">
+            <a href="client-dashboard.html" class="nav-item">Dashboard</a>
+            <a href="my-projects.html" class="nav-item">My Projects</a>
+            <a href="messages.html" class="nav-item">Messages</a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div style="padding: 120px 4% 60px 4%; max-width: 1000px; margin: 0 auto;">
+        
+        <a href="client-dashboard.html" style="color: var(--text-secondary, #8e8e93); text-decoration: none; font-size: 14px; display: inline-block; margin-bottom: 20px;">← Back to Dashboard</a>
+        
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 32px; flex-wrap: wrap; gap: 16px;">
+            <div>
+                <h1 style="font-size: 30px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 6px;">Incoming Bid Feed</h1>
+                <p style="color: var(--text-secondary, #8e8e93); font-size: 14px;">Review submitted developer proposals, bid amounts, and delivery estimates.</p>
+            </div>
+            
+            <div style="background: var(--bg-surface, #1c1c1e); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); padding: 8px 16px; border-radius: 12px; font-size: 13px;">
+                Total Proposals Received: <strong id="proposalCount" style="color: #ff3b30; font-size: 15px;">0</strong>
+            </div>
+        </div>
+
+        <!-- Proposals List Container -->
+        <div id="proposalsListContainer" style="display: flex; flex-direction: column; gap: 20px;">
+            <!-- Dynamic Proposal Cards will be loaded here via JS -->
+        </div>
+
+    </div>
+
+    <!-- Script to Load Dynamic Proposals -->
+   
+    <script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const projectId = localStorage.getItem("projectId");
+
+    if (!projectId) {
+
+        alert("No Project Selected");
+        window.location.href = "client-dashboard.html";
+        return;
+
+    }
+
+    renderProposalsList();
+
+});
+
+// ==========================
+// Load Proposals
+// ==========================
+
+async function renderProposalsList() {
+
+    const token = localStorage.getItem("token");
+    const projectId = localStorage.getItem("projectId");
+
+    const container = document.getElementById("proposalsListContainer");
+    const countElem = document.getElementById("proposalCount");
+
+    try {
+
+        console.log("Project ID :", projectId);
+
+        const res = await fetch(
+            `http://localhost:5000/api/proposals/${projectId}`,
+            {
+                headers: {
+                    Authorization: "Bearer " + token
+                }
+            }
+        );
+
+        const data = await res.json();
+
+        console.log(data);
+
+        if (!data.success || data.proposals.length === 0) {
+
+            container.innerHTML = `
+                <p style="text-align:center;">
+                    No proposals found for this project.
+                </p>
+            `;
+
+            countElem.innerText = 0;
+            return;
+
+        }
+
+        countElem.innerText = data.proposals.length;
+
+        container.innerHTML = "";
+
+        data.proposals.forEach(prop => {
+
+            container.innerHTML += `
+
+            <div class="stream-card-row">
+
+                <h3>${prop.freelancer.fullName}</h3>
+
+                <p>${prop.freelancer.email}</p>
+
+                <p><strong>Bid :</strong> $${prop.bidAmount}</p>
+
+                <p><strong>Delivery :</strong> ${prop.deliveryTime} Days</p>
+
+                <p>${prop.coverLetter}</p>
+
+                <p><strong>Status :</strong> ${prop.status}</p>
+
+                <button onclick="acceptProposal('${prop._id}')">
+                    Accept
+                </button>
+
+                <button onclick="rejectProposal('${prop._id}')">
+                    Reject
+                </button>
+
+            </div>
+
+            `;
+
+        });
+
+    }
+
+    catch(err){
+
+        console.log(err);
+
+    }
+
+}
+
+// ==========================
+// Accept Proposal
+// ==========================
+
+async function acceptProposal(id){
+
+    const token = localStorage.getItem("token");
+
+    const res = await fetch(
+
+        "http://localhost:5000/api/proposals/accept/" + id,
+
+        {
+
+            method:"PUT",
+
+            headers:{
+                Authorization:"Bearer "+token
+            }
+
+        }
+
+    );
+
+    const data = await res.json();
+
+    alert(data.message);
+
+    renderProposalsList();
+
+}
+
+// ==========================
+// Reject Proposal
+// ==========================
+
+async function rejectProposal(id){
+
+    const token = localStorage.getItem("token");
+
+    const res = await fetch(
+
+        "http://localhost:5000/api/proposals/reject/" + id,
+
+        {
+
+            method:"PUT",
+
+            headers:{
+                Authorization:"Bearer "+token
+            }
+
+        }
+
+    );
+
+    const data = await res.json();
+
+    alert(data.message);
+
+    renderProposalsList();
+
+}
+
+</script>
+</body>
+</html>

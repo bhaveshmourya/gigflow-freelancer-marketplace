@@ -11,50 +11,127 @@
     <nav class="navbar">
         <div class="logo-container">
             <div class="logo-badge">G</div>
-            <span>Proposal Pipeline</span>
+            <span>Submit Proposal</span>
         </div>
     </nav>
 
     <div style="padding:120px 4% 60px 4%; max-width:800px; margin: 0 auto;">
-        <a href="project-marketplace.html" class="back-home-link">← Abandon context, back to marketplace</a>
+        <a href="project-marketplace.html" class="back-home-link">← Back to Marketplace</a>
         
-        <h2 style="font-size:32px; font-weight:800; margin-bottom:8px; letter-spacing:-1px;">Construct Contract Proposal</h2>
-        <p style="color:var(--text-secondary); margin-bottom:32px;">Target Project Context: <strong>High-Throughput Web3 Payment Gateway Microservice</strong></p>
+        <h2 style="font-size:32px; font-weight:800; margin-bottom:8px; letter-spacing:-1px;">Submit Your Proposal</h2>
+        <p style="color:var(--text-secondary); margin-bottom:32px;">Project: <strong>High-Throughput Web3 Payment Gateway Microservice</strong></p>
 
-        <form style="background:var(--bg-surface); border:1px solid var(--border-subtle); padding:32px; border-radius:24px;" onsubmit="handleAuthPipelineSubmission(event, 'freelancer-dashboard.html')">
+        <form id="proposalForm" style="background:var(--bg-surface); border:1px solid var(--border-subtle); padding:32px; border-radius:24px;">
             
             <div class="input-group-stack">
-                <label class="input-label-tag">Technical Bid Architecture Overview Narrative</label>
-                <textarea class="form-input-element" rows="6" style="resize:none;" placeholder="Detail your exact execution roadmap strategy, structural stack assumptions, and deployment milestones clearly..." required></textarea>
+                <label class="input-label-tag">
+Cover Letter
+</label>
+
+<textarea
+id="coverLetter"
+class="form-input-element"
+rows="6"
+placeholder="Introduce yourself and explain why you're the best fit for this project..."
+required>
+</textarea>
             </div>
 
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:24px;">
                 <div class="input-group-stack" style="margin-bottom:0;">
                     <label class="input-label-tag">Total Financial Ask Quote ($ USD)</label>
-                    <input type="number" class="form-input-element" placeholder="4500" required>
+                    <input
+    id="bidAmount"
+    type="number"
+    class="form-input-element"
+    placeholder="4500"
+    required>
                 </div>
                 <div class="input-group-stack" style="margin-bottom:0;">
                     <label class="input-label-tag">Target Absolute Delivery Windows (Days)</label>
-                    <input type="number" class="form-input-element" placeholder="14" required>
+                    <input
+    id="deliveryTime"
+    type="number"
+    class="form-input-element"
+    placeholder="14"
+    required>
                 </div>
             </div>
 
-            <h4 style="font-size:14px; text-transform:uppercase; color:var(--text-muted); margin-bottom:16px; letter-spacing:0.5px;">Escrow Milestone Logic Distribution Breakdown</h4>
+            <h4 style="font-size:14px; text-transform:uppercase; color:var(--text-muted); margin-bottom:16px; letter-spacing:0.5px;">Payment Milestones</h4>
             <div style="background:var(--bg-base); padding:16px; border-radius:12px; margin-bottom:32px; border:1px solid var(--border-subtle);">
                 <div style="display:flex; justify-content:space-between; font-size:14px; border-bottom:1px solid var(--border-subtle); padding-bottom:8px; margin-bottom:8px;">
-                    <span>Milestone Phase 1: API Endpoint Core Route Compilation</span>
-                    <strong>40% Allocated ($1,800)</strong>
+                    <span>Milestone 1 - Project Start</span>
+                    <strong>40% Payment</strong>
                 </div>
                 <div style="display:flex; justify-content:space-between; font-size:14px;">
-                    <span>Milestone Phase 2: Docker Environment Deployment Sandbox Test</span>
-                    <strong>60% Allocated ($2,700)</strong>
+                    <span>Milestone 2 - Final Delivery</span>
+                    <strong>60% Payment</strong>
                 </div>
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width:100%; padding:14px;">Transmit Signed Proposal Key</button>
+            <button type="submit" class="btn btn-primary" style="width:100%; padding:14px;">Submit Proposal</button>
         </form>
     </div>
 
     <script src="script.js"></script>
+<script>
+
+document.getElementById("proposalForm").addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const token = localStorage.getItem("token");
+
+    const projectId = localStorage.getItem("projectId");
+
+    const bidAmount = document.getElementById("bidAmount").value;
+
+    const deliveryTime = document.getElementById("deliveryTime").value;
+
+    const coverLetter = document.getElementById("coverLetter").value;
+
+    try{
+
+        const res = await fetch("http://localhost:5000/api/proposals",{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json",
+                Authorization:"Bearer " + token
+            },
+
+            body:JSON.stringify({
+
+                projectId,
+                bidAmount,
+                deliveryTime,
+                coverLetter
+
+            })
+
+        });
+
+        const data = await res.json();
+
+        alert(data.message);
+
+        if(data.success){
+
+            window.location.href="freelancer-dashboard.html";
+
+        }
+
+    }
+    catch(err){
+
+        console.log(err);
+
+    }
+
+});
+
+</script>
 </body>
 </html>

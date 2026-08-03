@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects System — GigFlow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Navbar -->
+    <nav class="navbar">
+        <div class="logo-container">
+            <div class="logo-badge">G</div>
+            <span>GigFlow Systems</span>
+        </div>
+        <div class="nav-links">
+            <a href="client-dashboard.html" class="nav-item">Dashboard</a>
+            <a href="project-marketplace.html" class="nav-item">Marketplace</a>
+            <a href="create-project.html" class="btn btn-primary" style="padding: 8px 16px; font-size: 13px;">+ New Project</a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div style="padding: 120px 4% 60px 4%; max-width: 1100px; margin: 0 auto;">
+        
+        <!-- Header & Top Actions -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
+            <div>
+                <h1 style="font-size: 28px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 4px;">My Projects System</h1>
+                <p style="color: var(--text-secondary, #8e8e93); font-size: 14px;">Manage operational deployment pipelines, assigned nodes, and deliverables.</p>
+            </div>
+            
+            <!-- Filter Tabs -->
+            <div style="display: flex; gap: 8px; background: var(--bg-surface, #1c1c1e); padding: 4px; border-radius: 12px; border: 1px solid var(--border-subtle, rgba(255,255,255,0.1));">
+                <button onclick="filterProjects('ALL')" class="tab-btn active" style="padding: 8px 16px; border-radius: 8px; border: none; background: #ff3b30; color: #fff; font-size: 12px; font-weight: 600; cursor: pointer;">All</button>
+                <button onclick="filterProjects('IN PROGRESS')" class="tab-btn" style="padding: 8px 16px; border-radius: 8px; border: none; background: transparent; color: #8e8e93; font-size: 12px; font-weight: 600; cursor: pointer;">Active</button>
+                <button onclick="filterProjects('AWAITING AUDIT')" class="tab-btn" style="padding: 8px 16px; border-radius: 8px; border: none; background: transparent; color: #8e8e93; font-size: 12px; font-weight: 600; cursor: pointer;">Pending Audit</button>
+            </div>
+        </div>
+
+        <!-- Dynamic Container where projects will be loaded -->
+        <div id="myProjectsContainer" style="display: flex; flex-direction: column; gap: 16px;">
+            <!-- JS will populate dynamic project cards here -->
+        </div>
+
+    </div>
+
+    <!-- Script to connect LocalStorage with My Projects View -->
+    
+   <script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    renderMyProjects("ALL");
+
+});
+
+// ===============================
+// Load My Projects
+// ===============================
+
+async function renderMyProjects(statusFilter = "ALL") {
+
+    const token = localStorage.getItem("token");
+
+    try {
+
+        const res = await fetch(
+            "http://localhost:5000/api/projects/my-projects",
+            {
+                headers: {
+                    Authorization: "Bearer " + token
+                }
+            }
+        );
+
+        const data = await res.json();
+
+        const container =
+            document.getElementById("myProjectsContainer");
+
+        if (!data.success) {
+
+            container.innerHTML = `
+                <h3 style="text-align:center;">
+                    No Projects Found
+                </h3>
+            `;
+
+            return;
+
+        }
+
+        let projects = data.projects;
+
+        if (statusFilter !== "ALL") {
+
+            projects = projects.filter(
+                p =>
+                    (p.status || "IN PROGRESS")
+                    .toUpperCase() === statusFilter
+            );
+
+        }
+
+        if (projects.length === 0) {
+
+            container.innerHTML = `
+                <h3 style="text-align:center;">
+                    No Projects Found
+                </h3>
+            `;
+
+            return;
+
+        }
+
+        container.innerHTML = "";
+
+        projects.forEach(p => {
+
+            container.innerHTML += `
+
+<div style="
+background:#1c1c1e;
+padding:20px;
+margin-bottom:20px;
+border-radius:15px;
+border:1px solid #333;">
+
+<h2>${p.title}</h2>
+
+<p style="margin:10px 0;">
+${p.description}
+</p>
+
+<p>
+<strong>Budget :</strong>
+$${p.budget}
+</p>
+
+<p>
+<strong>Category :</strong>
+${p.category}
+</p>
+
+<p>
+<strong>Deadline :</strong>
+${p.deadline ? p.deadline.substring(0,10) : "No Deadline"}
+</p>
+
+<button
+class="btn btn-primary"
+onclick="viewProposals('${p._id}')">
+
+View Proposals
+
+</button>
+
+</div>
+
+`;
+
+        });
+
+    } catch (err) {
+
+        console.log(err);
+
+    }
+
+}
+
+// ===============================
+// View Proposals
+// ===============================
+
+function viewProposals(projectId){
+
+    localStorage.setItem("projectId", projectId);
+
+    window.location.href =
+        "project-proposals.html";
+
+}
+
+// ===============================
+// Filter
+// ===============================
+
+function filterProjects(status) {
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+
+        btn.style.background = "transparent";
+        btn.style.color = "#8e8e93";
+
+    });
+
+    const btns =
+        document.querySelectorAll(".tab-btn");
+
+    btns.forEach(btn => {
+
+        if (
+            (status === "ALL" && btn.innerText === "All") ||
+            (status === "IN PROGRESS" && btn.innerText === "Active") ||
+            (status === "AWAITING AUDIT" && btn.innerText === "Pending Audit")
+        ) {
+
+            btn.style.background = "#ff3b30";
+            btn.style.color = "#fff";
+
+        }
+
+    });
+
+    renderMyProjects(status);
+
+}
+
+</script>
+</body>
+</html>

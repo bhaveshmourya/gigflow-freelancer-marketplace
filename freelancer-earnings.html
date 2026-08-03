@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Capital Vault — GigFlow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo-container">
+            <div class="logo-badge">G</div>
+            <span>Earnings Console</span>
+        </div>
+        <div class="nav-links">
+            <a href="freelancer-dashboard.html" class="nav-item">Dashboard</a>
+            <a href="project-marketplace.html" class="nav-item">Marketplace</a>
+        </div>
+    </nav>
+
+    <div style="padding:120px 4% 60px 4%; max-width:1200px; margin: 0 auto;">
+        <h2 style="font-size:28px; font-weight:800; margin-bottom:8px;">Payouts & Revenue Analytics</h2>
+        <p style="color:var(--text-secondary); margin-bottom:32px;">Track cleared balances, pending milestone payments, and payout schedules.</p>
+
+        <div style="display:grid; grid-template-columns:2fr 1fr; gap:24px;">
+            <!-- Balance Card -->
+            <div style="background:var(--bg-surface); padding:32px; border-radius:24px; border:1px solid var(--border-subtle);">
+                <span style="font-size:12px; color:var(--text-muted); text-transform:uppercase;">Available for Withdrawal</span>
+                <h1 style="font-size:42px; font-weight:800; margin:12px 0; color:#34c759;">$24,820.00</h1>
+                <button class="btn btn-primary" style="padding:12px 24px;" onclick="alert('Withdrawal request initiated to linked Bank Account.')">Initiate Transfer to Bank</button>
+            </div>
+
+            <!-- Pending Escrow -->
+            <div style="background:var(--bg-surface); padding:32px; border-radius:24px; border:1px solid var(--border-subtle);">
+                <span style="font-size:12px; color:var(--text-muted); text-transform:uppercase;">In Escrow Review</span>
+                <h2 style="font-size:32px; font-weight:700; margin-top:12px; color:#ff9500;">$3,500.00</h2>
+                <p style="font-size:12px; color:var(--text-secondary); margin-top:8px;">2 Milestones pending client approval.</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

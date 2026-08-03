@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Active Bids & Proposals — GigFlow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo-container">
+            <div class="logo-badge">G</div>
+            <span>GigFlow Pro Network</span>
+        </div>
+        <div class="nav-links">
+            <a href="freelancer-dashboard.html" class="nav-item">Dashboard</a>
+            <a href="project-marketplace.html" class="nav-item">Marketplace</a>
+            <a href="messages.html" class="nav-item">Messages</a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div style="padding: 120px 4% 60px 4%; max-width: 1000px; margin: 0 auto;">
+        
+        <a href="freelancer-dashboard.html" style="color: var(--text-secondary, #8e8e93); text-decoration: none; font-size: 14px; display: inline-block; margin-bottom: 20px;">← Back to Dashboard</a>
+        
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 32px; flex-wrap: wrap; gap: 16px;">
+            <div>
+                <h1 style="font-size: 30px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 6px;">My Submitted Proposals</h1>
+                <p style="color: var(--text-secondary, #8e8e93); font-size: 14px;">Track your live active bids, proposed budgets, and client review statuses.</p>
+            </div>
+            
+            <div style="background: var(--bg-surface, #1c1c1e); border: 1px solid var(--border-subtle, rgba(255,255,255,0.1)); padding: 8px 16px; border-radius: 12px; font-size: 13px;">
+                Active Proposals: <strong id="myProposalsCount" style="color: #34c759; font-size: 15px;">0</strong>
+            </div>
+        </div>
+
+        <!-- Proposals List Container -->
+        <div id="myProposalsContainer" style="display: flex; flex-direction: column; gap: 20px;">
+            <!-- Dynamic Proposals will be injected here via JS -->
+        </div>
+
+    </div>
+
+   <script>
+
+document.addEventListener("DOMContentLoaded", () => {
+    renderMyProposals();
+});
+
+// ===============================
+// Load My Proposals
+// ===============================
+
+async function renderMyProposals() {
+
+    const token = localStorage.getItem("token");
+
+    const container = document.getElementById("myProposalsContainer");
+    const countElem = document.getElementById("myProposalsCount");
+
+    try {
+
+        const res = await fetch(
+            "http://localhost:5000/api/proposals/my-proposals",
+            {
+                method: "GET",
+                headers: {
+                    Authorization: "Bearer " + token
+                }
+            }
+        );
+
+        const data = await res.json();
+
+        if (!data.success || data.proposals.length === 0) {
+
+            countElem.innerText = 0;
+
+            container.innerHTML = `
+                <div style="text-align:center;padding:60px;background:var(--bg-surface);border-radius:20px;">
+                    <h2>No Proposals Found</h2>
+                    <p style="margin-top:10px;color:#888;">
+                        You haven't submitted any proposal yet.
+                    </p>
+
+                    <a href="project-marketplace.html"
+                       class="btn btn-primary"
+                       style="margin-top:20px;display:inline-block;">
+                        Browse Marketplace
+                    </a>
+
+                </div>
+            `;
+
+            return;
+
+        }
+
+        countElem.innerText = data.proposals.length;
+
+        container.innerHTML = "";
+
+        data.proposals.forEach(prop => {
+
+            let statusColor = "#ff9500";
+
+            if (prop.status === "Accepted") {
+                statusColor = "#34c759";
+            }
+
+            if (prop.status === "Rejected") {
+                statusColor = "#ff3b30";
+            }
+
+            container.innerHTML += `
+
+            <div style="background:var(--bg-surface);
+                        border:1px solid var(--border-subtle);
+                        border-radius:20px;
+                        padding:24px;
+                        margin-bottom:20px;">
+
+                <div style="display:flex;
+                            justify-content:space-between;
+                            align-items:center;
+                            margin-bottom:15px;">
+
+                    <div>
+
+                        <h2>${prop.project.title}</h2>
+
+                        <p style="color:#999;">
+                            Proposal ID :
+                            ${prop._id}
+                        </p>
+
+                    </div>
+
+                    <div style="text-align:right;">
+
+                        <span style="font-size:13px;color:#999;">
+                            Your Bid
+                        </span>
+
+                        <h2 style="color:#34c759;">
+                            $${prop.bidAmount}
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <hr style="margin:15px 0;">
+
+                <p>
+                    <strong>Delivery Time :</strong>
+                    ${prop.deliveryTime} Days
+                </p>
+
+                <br>
+
+                <p>
+                    <strong>Cover Letter</strong>
+                </p>
+
+                <p style="color:#ccc;">
+                    ${prop.coverLetter}
+                </p>
+
+                <br>
+
+                <p>
+
+                    <strong>Status :</strong>
+
+                    <span style="
+                        color:${statusColor};
+                        font-weight:bold;
+                        font-size:16px;
+                    ">
+                        ${prop.status}
+                    </span>
+
+                </p>
+
+            </div>
+
+            `;
+
+        });
+
+    }
+
+    catch(err){
+
+        console.log(err);
+
+        container.innerHTML = `
+            <h2 style="text-align:center;color:red;">
+                Unable to load proposals.
+            </h2>
+        `;
+
+    }
+
+}
+
+</script>
+    
+</body>
+</html>
