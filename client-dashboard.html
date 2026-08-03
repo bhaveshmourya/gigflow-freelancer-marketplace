@@ -23,13 +23,13 @@
     </span>
             <span style="font-size:13px; background:rgba(52, 199, 89, 0.1); color:var(--status-success); padding:6px 12px; border-radius:100px; font-weight:600;">● Network Engine Secure Status Live</span>
             <a href="create-project.html" class="btn btn-primary">+ Post Project</a>
-            <button
+<button
     onclick="logout()"
     class="btn btn-secondary"
     style="padding:8px 18px;">
     🚪 Logout
 </button>
-        </div>
+ </div>
     </nav>
 
     <div class="dashboard-workspace-shell">
@@ -48,7 +48,7 @@
     <img
         id="profileImage"
         src=""
-        alt="Profile"
+        alt="Profile"   
         style="
             width:36px;
             height:36px;
@@ -450,9 +450,7 @@ async function loadLatestProposals() {
     }
 
 }
-// ================================
-// Logout Function
-// ================================
+
 
 function logout() {
 
@@ -470,6 +468,7 @@ function logout() {
     // Redirect to Login Page
     window.location.href = "login.html";
 }
+
 
 </script>
     
